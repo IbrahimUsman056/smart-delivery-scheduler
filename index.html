@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Delivery Scheduler</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <header class="topbar">
+    <div class="title-block">
+      <h1>Smart Delivery Scheduler</h1>
+      <p class="credits">DAA Semester Project by Abdulrafay, Ibrahim, Abdul Ghani, Abdullah</p>
+    </div>
+    <div class="controls" id="controls">
+      <button id="btn-run" class="btn primary">Run</button>
+      <button id="btn-prev" class="btn" disabled>&#9664; Prev</button>
+      <button id="btn-next" class="btn" disabled>Next &#9654;</button>
+      <button id="btn-play" class="btn" disabled>&#9654; Play</button>
+      <button id="btn-reset" class="btn" disabled>&#8635; Reset</button>
+      <label class="speed">Speed
+        <input id="speed" type="range" min="1" max="10" value="6" />
+      </label>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- ===== SIMULATION AREA (TOP) ===== -->
+    <section class="sim-grid">
+      <!-- LEFT: heap tree -->
+      <div class="panel">
+        <h2>Min-Heap <span class="sub">riders by next free time</span></h2>
+        <div id="heap-view" class="heap-view"></div>
+      </div>
+
+      <!-- RIGHT: timeline -->
+      <div class="panel">
+        <h2>Timeline <span class="sub">one row per rider</span></h2>
+        <div class="timeline-toolbar">
+          <span id="hover-info" class="hover-info">Hover timeline to inspect</span>
+          <span id="max-overlap" class="max-overlap">Max overlap: —</span>
+        </div>
+        <div id="timeline" class="timeline"></div>
+        <div id="timeline-legend" class="timeline-legend"></div>
+      </div>
+    </section>
+
+    <!-- ===== STEP MESSAGE ===== -->
+    <div id="step-message" class="step-message">Press Run to start the simulation.</div>
+
+    <!-- ===== SORTED LIST + RESULTS ===== -->
+    <section class="two-col">
+      <div class="panel">
+        <h2>Sorted Orders</h2>
+        <ol id="sorted-list" class="sorted-list"></ol>
+      </div>
+
+      <div class="panel">
+        <h2>Results</h2>
+        <div id="results-summary" class="results-summary"></div>
+        <div id="rider-schedule" class="rider-schedule"></div>
+        <div id="correctness" class="correctness"></div>
+      </div>
+    </section>
+
+    <!-- ===== COMPLEXITY GRAPH ===== -->
+    <section class="panel">
+      <h2>Time Complexity <span class="sub">upper vs lower bound</span></h2>
+      <div id="complexity" class="complexity"></div>
+    </section>
+
+    <!-- ===== INPUT AREA (BOTTOM) ===== -->
+    <section class="panel">
+      <h2>Deliveries</h2>
+      <form id="order-form" class="order-form" autocomplete="off">
+        <input id="f-id" type="text" placeholder="ID" required />
+        <input id="f-customer" type="text" placeholder="Customer" required />
+        <input id="f-location" type="text" placeholder="Location" required />
+        <input id="f-start" type="time" value="09:00" required />
+        <input id="f-end" type="time" value="10:00" required />
+        <button type="submit" class="btn primary">Add</button>
+        <button type="button" id="btn-sample" class="btn">Load Sample</button>
+        <button type="button" id="btn-clear" class="btn danger">Clear</button>
+      </form>
+      <p id="form-error" class="error"></p>
+      <div class="table-wrap">
+        <table id="delivery-table">
+          <thead>
+            <tr><th>ID</th><th>Customer</th><th>Location</th><th>Start</th><th>End</th><th></th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/heap.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/scheduler.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
